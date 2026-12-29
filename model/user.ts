@@ -20,6 +20,9 @@ import type { UserAuth } from "./user-auth";
  * Model to represent user
  */
 export interface User {
+  /**
+   * A ULID
+   */
   id?: string;
   username?: string | null;
   password?: string | null;

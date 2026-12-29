@@ -12,7 +12,16 @@
  * Do not edit the class manually.
  */
 
-export interface LoginAuthRequest {
-  username: string;
-  password: string;
+/**
+ * Model to represent workspace
+ */
+export interface Workspace {
+  /**
+   * A ULID
+   */
+  id?: string;
+  slug?: string | null;
+  name?: string | null;
+  created_at?: string;
+  updated_at?: string;
 }

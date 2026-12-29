@@ -23,6 +23,9 @@ import type { UserGroup } from "./user-group";
  * Model to represent profile
  */
 export interface Profile {
+  /**
+   * A ULID
+   */
   id?: string;
   username?: string | null;
   password?: string | null;

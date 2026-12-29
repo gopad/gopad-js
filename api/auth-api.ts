@@ -43,17 +43,9 @@ import {
   operationServerMap,
 } from "../base";
 // @ts-ignore
-import type { AuthToken } from "../model";
-// @ts-ignore
-import type { AuthVerify } from "../model";
-// @ts-ignore
-import type { ListProviders200Response } from "../model";
-// @ts-ignore
-import type { LoginAuthRequest } from "../model";
+import type { AuthConfig } from "../model";
 // @ts-ignore
 import type { Notification } from "../model";
-// @ts-ignore
-import type { RedirectAuthRequest } from "../model";
 /**
  * AuthApi - axios parameter creator
  */
@@ -62,26 +54,15 @@ export const AuthApiAxiosParamCreator = function (
 ) {
   return {
     /**
-     *
-     * @summary Callback to parse the defined provider
-     * @param {string} provider An identifier for the auth provider
-     * @param {string} [state] Auth state
-     * @param {string} [code] Auth code
+     * Public. Lists the OpenID Connect issuers a browser can sign in at and the public client id to use with the authorization code flow and PKCE. Gopad itself holds no sessions, the client sends the token it got from the issuer as bearer token.
+     * @summary Fetch how a client signs in at the identity provider
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    callbackProvider: async (
-      provider: string,
-      state?: string,
-      code?: string,
+    showAuthConfig: async (
       options: RawAxiosRequestConfig = {},
     ): Promise<RequestArgs> => {
-      // verify required parameter 'provider' is not null or undefined
-      assertParamExists("callbackProvider", "provider", provider);
-      const localVarPath = `/auth/{provider}/callback`.replace(
-        `{${"provider"}}`,
-        encodeURIComponent(String(provider)),
-      );
+      const localVarPath = `/auth/config`;
       // use dummy base URL string because the URL constructor only accepts absolute URLs.
       const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
       let baseOptions;
@@ -96,321 +77,6 @@ export const AuthApiAxiosParamCreator = function (
       };
       const localVarHeaderParameter = {} as any;
       const localVarQueryParameter = {} as any;
-
-      if (state !== undefined) {
-        localVarQueryParameter["state"] = state;
-      }
-
-      if (code !== undefined) {
-        localVarQueryParameter["code"] = code;
-      }
-
-      localVarHeaderParameter["Accept"] = "text/html";
-
-      setSearchParams(localVarUrlObj, localVarQueryParameter);
-      let headersFromBaseOptions =
-        baseOptions && baseOptions.headers ? baseOptions.headers : {};
-      localVarRequestOptions.headers = {
-        ...localVarHeaderParameter,
-        ...headersFromBaseOptions,
-        ...options.headers,
-      };
-
-      return {
-        url: toPathString(localVarUrlObj),
-        options: localVarRequestOptions,
-      };
-    },
-    /**
-     *
-     * @summary Fetch the available auth providers
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     */
-    listProviders: async (
-      options: RawAxiosRequestConfig = {},
-    ): Promise<RequestArgs> => {
-      const localVarPath = `/auth/providers`;
-      // use dummy base URL string because the URL constructor only accepts absolute URLs.
-      const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-      let baseOptions;
-      if (configuration) {
-        baseOptions = configuration.baseOptions;
-      }
-
-      const localVarRequestOptions = {
-        method: "GET",
-        ...baseOptions,
-        ...options,
-      };
-      const localVarHeaderParameter = {} as any;
-      const localVarQueryParameter = {} as any;
-
-      localVarHeaderParameter["Accept"] = "application/json";
-
-      setSearchParams(localVarUrlObj, localVarQueryParameter);
-      let headersFromBaseOptions =
-        baseOptions && baseOptions.headers ? baseOptions.headers : {};
-      localVarRequestOptions.headers = {
-        ...localVarHeaderParameter,
-        ...headersFromBaseOptions,
-        ...options.headers,
-      };
-
-      return {
-        url: toPathString(localVarUrlObj),
-        options: localVarRequestOptions,
-      };
-    },
-    /**
-     *
-     * @summary Authenticate an user by credentials
-     * @param {LoginAuthRequest} loginAuthRequest The credentials to authenticate
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     */
-    loginAuth: async (
-      loginAuthRequest: LoginAuthRequest,
-      options: RawAxiosRequestConfig = {},
-    ): Promise<RequestArgs> => {
-      // verify required parameter 'loginAuthRequest' is not null or undefined
-      assertParamExists("loginAuth", "loginAuthRequest", loginAuthRequest);
-      const localVarPath = `/auth/login`;
-      // use dummy base URL string because the URL constructor only accepts absolute URLs.
-      const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-      let baseOptions;
-      if (configuration) {
-        baseOptions = configuration.baseOptions;
-      }
-
-      const localVarRequestOptions = {
-        method: "POST",
-        ...baseOptions,
-        ...options,
-      };
-      const localVarHeaderParameter = {} as any;
-      const localVarQueryParameter = {} as any;
-
-      localVarHeaderParameter["Content-Type"] = "application/json";
-      localVarHeaderParameter["Accept"] = "application/json";
-
-      setSearchParams(localVarUrlObj, localVarQueryParameter);
-      let headersFromBaseOptions =
-        baseOptions && baseOptions.headers ? baseOptions.headers : {};
-      localVarRequestOptions.headers = {
-        ...localVarHeaderParameter,
-        ...headersFromBaseOptions,
-        ...options.headers,
-      };
-      localVarRequestOptions.data = serializeDataIfNeeded(
-        loginAuthRequest,
-        localVarRequestOptions,
-        configuration,
-      );
-
-      return {
-        url: toPathString(localVarUrlObj),
-        options: localVarRequestOptions,
-      };
-    },
-    /**
-     *
-     * @summary Retrieve real token after redirect
-     * @param {RedirectAuthRequest} redirectAuthRequest The redirect token to authenticate
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     */
-    redirectAuth: async (
-      redirectAuthRequest: RedirectAuthRequest,
-      options: RawAxiosRequestConfig = {},
-    ): Promise<RequestArgs> => {
-      // verify required parameter 'redirectAuthRequest' is not null or undefined
-      assertParamExists(
-        "redirectAuth",
-        "redirectAuthRequest",
-        redirectAuthRequest,
-      );
-      const localVarPath = `/auth/redirect`;
-      // use dummy base URL string because the URL constructor only accepts absolute URLs.
-      const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-      let baseOptions;
-      if (configuration) {
-        baseOptions = configuration.baseOptions;
-      }
-
-      const localVarRequestOptions = {
-        method: "POST",
-        ...baseOptions,
-        ...options,
-      };
-      const localVarHeaderParameter = {} as any;
-      const localVarQueryParameter = {} as any;
-
-      localVarHeaderParameter["Content-Type"] = "application/json";
-      localVarHeaderParameter["Accept"] = "application/json";
-
-      setSearchParams(localVarUrlObj, localVarQueryParameter);
-      let headersFromBaseOptions =
-        baseOptions && baseOptions.headers ? baseOptions.headers : {};
-      localVarRequestOptions.headers = {
-        ...localVarHeaderParameter,
-        ...headersFromBaseOptions,
-        ...options.headers,
-      };
-      localVarRequestOptions.data = serializeDataIfNeeded(
-        redirectAuthRequest,
-        localVarRequestOptions,
-        configuration,
-      );
-
-      return {
-        url: toPathString(localVarUrlObj),
-        options: localVarRequestOptions,
-      };
-    },
-    /**
-     *
-     * @summary Refresh an auth token before it expires
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     */
-    refreshAuth: async (
-      options: RawAxiosRequestConfig = {},
-    ): Promise<RequestArgs> => {
-      const localVarPath = `/auth/refresh`;
-      // use dummy base URL string because the URL constructor only accepts absolute URLs.
-      const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-      let baseOptions;
-      if (configuration) {
-        baseOptions = configuration.baseOptions;
-      }
-
-      const localVarRequestOptions = {
-        method: "GET",
-        ...baseOptions,
-        ...options,
-      };
-      const localVarHeaderParameter = {} as any;
-      const localVarQueryParameter = {} as any;
-
-      // authentication Basic required
-      // http basic authentication required
-      setBasicAuthToObject(localVarRequestOptions, configuration);
-
-      // authentication Header required
-      await setApiKeyToObject(
-        localVarHeaderParameter,
-        "X-API-Key",
-        configuration,
-      );
-
-      // authentication Bearer required
-      // http bearer authentication required
-      await setBearerAuthToObject(localVarHeaderParameter, configuration);
-
-      localVarHeaderParameter["Accept"] = "application/json";
-
-      setSearchParams(localVarUrlObj, localVarQueryParameter);
-      let headersFromBaseOptions =
-        baseOptions && baseOptions.headers ? baseOptions.headers : {};
-      localVarRequestOptions.headers = {
-        ...localVarHeaderParameter,
-        ...headersFromBaseOptions,
-        ...options.headers,
-      };
-
-      return {
-        url: toPathString(localVarUrlObj),
-        options: localVarRequestOptions,
-      };
-    },
-    /**
-     *
-     * @summary Request the redirect to defined provider
-     * @param {string} provider An identifier for the auth provider
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     */
-    requestProvider: async (
-      provider: string,
-      options: RawAxiosRequestConfig = {},
-    ): Promise<RequestArgs> => {
-      // verify required parameter 'provider' is not null or undefined
-      assertParamExists("requestProvider", "provider", provider);
-      const localVarPath = `/auth/{provider}/request`.replace(
-        `{${"provider"}}`,
-        encodeURIComponent(String(provider)),
-      );
-      // use dummy base URL string because the URL constructor only accepts absolute URLs.
-      const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-      let baseOptions;
-      if (configuration) {
-        baseOptions = configuration.baseOptions;
-      }
-
-      const localVarRequestOptions = {
-        method: "GET",
-        ...baseOptions,
-        ...options,
-      };
-      const localVarHeaderParameter = {} as any;
-      const localVarQueryParameter = {} as any;
-
-      localVarHeaderParameter["Accept"] = "text/html";
-
-      setSearchParams(localVarUrlObj, localVarQueryParameter);
-      let headersFromBaseOptions =
-        baseOptions && baseOptions.headers ? baseOptions.headers : {};
-      localVarRequestOptions.headers = {
-        ...localVarHeaderParameter,
-        ...headersFromBaseOptions,
-        ...options.headers,
-      };
-
-      return {
-        url: toPathString(localVarUrlObj),
-        options: localVarRequestOptions,
-      };
-    },
-    /**
-     *
-     * @summary Verify validity for an authentication token
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     */
-    verifyAuth: async (
-      options: RawAxiosRequestConfig = {},
-    ): Promise<RequestArgs> => {
-      const localVarPath = `/auth/verify`;
-      // use dummy base URL string because the URL constructor only accepts absolute URLs.
-      const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-      let baseOptions;
-      if (configuration) {
-        baseOptions = configuration.baseOptions;
-      }
-
-      const localVarRequestOptions = {
-        method: "GET",
-        ...baseOptions,
-        ...options,
-      };
-      const localVarHeaderParameter = {} as any;
-      const localVarQueryParameter = {} as any;
-
-      // authentication Basic required
-      // http basic authentication required
-      setBasicAuthToObject(localVarRequestOptions, configuration);
-
-      // authentication Header required
-      await setApiKeyToObject(
-        localVarHeaderParameter,
-        "X-API-Key",
-        configuration,
-      );
-
-      // authentication Bearer required
-      // http bearer authentication required
-      await setBearerAuthToObject(localVarHeaderParameter, configuration);
 
       localVarHeaderParameter["Accept"] = "application/json";
 
@@ -438,203 +104,23 @@ export const AuthApiFp = function (configuration?: Configuration) {
   const localVarAxiosParamCreator = AuthApiAxiosParamCreator(configuration);
   return {
     /**
-     *
-     * @summary Callback to parse the defined provider
-     * @param {string} provider An identifier for the auth provider
-     * @param {string} [state] Auth state
-     * @param {string} [code] Auth code
+     * Public. Lists the OpenID Connect issuers a browser can sign in at and the public client id to use with the authorization code flow and PKCE. Gopad itself holds no sessions, the client sends the token it got from the issuer as bearer token.
+     * @summary Fetch how a client signs in at the identity provider
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    async callbackProvider(
-      provider: string,
-      state?: string,
-      code?: string,
+    async showAuthConfig(
       options?: RawAxiosRequestConfig,
     ): Promise<
-      (axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>
+      (axios?: AxiosInstance, basePath?: string) => AxiosPromise<AuthConfig>
     > {
       const localVarAxiosArgs =
-        await localVarAxiosParamCreator.callbackProvider(
-          provider,
-          state,
-          code,
-          options,
-        );
+        await localVarAxiosParamCreator.showAuthConfig(options);
       const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
       const localVarOperationServerBasePath =
-        operationServerMap["AuthApi.callbackProvider"]?.[
+        operationServerMap["AuthApi.showAuthConfig"]?.[
           localVarOperationServerIndex
         ]?.url;
-      return (axios, basePath) =>
-        createRequestFunction(
-          localVarAxiosArgs,
-          globalAxios,
-          BASE_PATH,
-          configuration,
-        )(axios, localVarOperationServerBasePath || basePath);
-    },
-    /**
-     *
-     * @summary Fetch the available auth providers
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     */
-    async listProviders(
-      options?: RawAxiosRequestConfig,
-    ): Promise<
-      (
-        axios?: AxiosInstance,
-        basePath?: string,
-      ) => AxiosPromise<ListProviders200Response>
-    > {
-      const localVarAxiosArgs =
-        await localVarAxiosParamCreator.listProviders(options);
-      const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-      const localVarOperationServerBasePath =
-        operationServerMap["AuthApi.listProviders"]?.[
-          localVarOperationServerIndex
-        ]?.url;
-      return (axios, basePath) =>
-        createRequestFunction(
-          localVarAxiosArgs,
-          globalAxios,
-          BASE_PATH,
-          configuration,
-        )(axios, localVarOperationServerBasePath || basePath);
-    },
-    /**
-     *
-     * @summary Authenticate an user by credentials
-     * @param {LoginAuthRequest} loginAuthRequest The credentials to authenticate
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     */
-    async loginAuth(
-      loginAuthRequest: LoginAuthRequest,
-      options?: RawAxiosRequestConfig,
-    ): Promise<
-      (axios?: AxiosInstance, basePath?: string) => AxiosPromise<AuthToken>
-    > {
-      const localVarAxiosArgs = await localVarAxiosParamCreator.loginAuth(
-        loginAuthRequest,
-        options,
-      );
-      const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-      const localVarOperationServerBasePath =
-        operationServerMap["AuthApi.loginAuth"]?.[localVarOperationServerIndex]
-          ?.url;
-      return (axios, basePath) =>
-        createRequestFunction(
-          localVarAxiosArgs,
-          globalAxios,
-          BASE_PATH,
-          configuration,
-        )(axios, localVarOperationServerBasePath || basePath);
-    },
-    /**
-     *
-     * @summary Retrieve real token after redirect
-     * @param {RedirectAuthRequest} redirectAuthRequest The redirect token to authenticate
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     */
-    async redirectAuth(
-      redirectAuthRequest: RedirectAuthRequest,
-      options?: RawAxiosRequestConfig,
-    ): Promise<
-      (axios?: AxiosInstance, basePath?: string) => AxiosPromise<AuthToken>
-    > {
-      const localVarAxiosArgs = await localVarAxiosParamCreator.redirectAuth(
-        redirectAuthRequest,
-        options,
-      );
-      const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-      const localVarOperationServerBasePath =
-        operationServerMap["AuthApi.redirectAuth"]?.[
-          localVarOperationServerIndex
-        ]?.url;
-      return (axios, basePath) =>
-        createRequestFunction(
-          localVarAxiosArgs,
-          globalAxios,
-          BASE_PATH,
-          configuration,
-        )(axios, localVarOperationServerBasePath || basePath);
-    },
-    /**
-     *
-     * @summary Refresh an auth token before it expires
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     */
-    async refreshAuth(
-      options?: RawAxiosRequestConfig,
-    ): Promise<
-      (axios?: AxiosInstance, basePath?: string) => AxiosPromise<AuthToken>
-    > {
-      const localVarAxiosArgs =
-        await localVarAxiosParamCreator.refreshAuth(options);
-      const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-      const localVarOperationServerBasePath =
-        operationServerMap["AuthApi.refreshAuth"]?.[
-          localVarOperationServerIndex
-        ]?.url;
-      return (axios, basePath) =>
-        createRequestFunction(
-          localVarAxiosArgs,
-          globalAxios,
-          BASE_PATH,
-          configuration,
-        )(axios, localVarOperationServerBasePath || basePath);
-    },
-    /**
-     *
-     * @summary Request the redirect to defined provider
-     * @param {string} provider An identifier for the auth provider
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     */
-    async requestProvider(
-      provider: string,
-      options?: RawAxiosRequestConfig,
-    ): Promise<
-      (axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>
-    > {
-      const localVarAxiosArgs = await localVarAxiosParamCreator.requestProvider(
-        provider,
-        options,
-      );
-      const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-      const localVarOperationServerBasePath =
-        operationServerMap["AuthApi.requestProvider"]?.[
-          localVarOperationServerIndex
-        ]?.url;
-      return (axios, basePath) =>
-        createRequestFunction(
-          localVarAxiosArgs,
-          globalAxios,
-          BASE_PATH,
-          configuration,
-        )(axios, localVarOperationServerBasePath || basePath);
-    },
-    /**
-     *
-     * @summary Verify validity for an authentication token
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     */
-    async verifyAuth(
-      options?: RawAxiosRequestConfig,
-    ): Promise<
-      (axios?: AxiosInstance, basePath?: string) => AxiosPromise<AuthVerify>
-    > {
-      const localVarAxiosArgs =
-        await localVarAxiosParamCreator.verifyAuth(options);
-      const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-      const localVarOperationServerBasePath =
-        operationServerMap["AuthApi.verifyAuth"]?.[localVarOperationServerIndex]
-          ?.url;
       return (axios, basePath) =>
         createRequestFunction(
           localVarAxiosArgs,
@@ -657,264 +143,32 @@ export const AuthApiFactory = function (
   const localVarFp = AuthApiFp(configuration);
   return {
     /**
-     *
-     * @summary Callback to parse the defined provider
-     * @param {AuthApiCallbackProviderRequest} requestParameters Request parameters.
+     * Public. Lists the OpenID Connect issuers a browser can sign in at and the public client id to use with the authorization code flow and PKCE. Gopad itself holds no sessions, the client sends the token it got from the issuer as bearer token.
+     * @summary Fetch how a client signs in at the identity provider
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    callbackProvider(
-      requestParameters: AuthApiCallbackProviderRequest,
-      options?: RawAxiosRequestConfig,
-    ): AxiosPromise<void> {
+    showAuthConfig(options?: RawAxiosRequestConfig): AxiosPromise<AuthConfig> {
       return localVarFp
-        .callbackProvider(
-          requestParameters.provider,
-          requestParameters.state,
-          requestParameters.code,
-          options,
-        )
-        .then((request) => request(axios, basePath));
-    },
-    /**
-     *
-     * @summary Fetch the available auth providers
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     */
-    listProviders(
-      options?: RawAxiosRequestConfig,
-    ): AxiosPromise<ListProviders200Response> {
-      return localVarFp
-        .listProviders(options)
-        .then((request) => request(axios, basePath));
-    },
-    /**
-     *
-     * @summary Authenticate an user by credentials
-     * @param {AuthApiLoginAuthRequest} requestParameters Request parameters.
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     */
-    loginAuth(
-      requestParameters: AuthApiLoginAuthRequest,
-      options?: RawAxiosRequestConfig,
-    ): AxiosPromise<AuthToken> {
-      return localVarFp
-        .loginAuth(requestParameters.loginAuthRequest, options)
-        .then((request) => request(axios, basePath));
-    },
-    /**
-     *
-     * @summary Retrieve real token after redirect
-     * @param {AuthApiRedirectAuthRequest} requestParameters Request parameters.
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     */
-    redirectAuth(
-      requestParameters: AuthApiRedirectAuthRequest,
-      options?: RawAxiosRequestConfig,
-    ): AxiosPromise<AuthToken> {
-      return localVarFp
-        .redirectAuth(requestParameters.redirectAuthRequest, options)
-        .then((request) => request(axios, basePath));
-    },
-    /**
-     *
-     * @summary Refresh an auth token before it expires
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     */
-    refreshAuth(options?: RawAxiosRequestConfig): AxiosPromise<AuthToken> {
-      return localVarFp
-        .refreshAuth(options)
-        .then((request) => request(axios, basePath));
-    },
-    /**
-     *
-     * @summary Request the redirect to defined provider
-     * @param {AuthApiRequestProviderRequest} requestParameters Request parameters.
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     */
-    requestProvider(
-      requestParameters: AuthApiRequestProviderRequest,
-      options?: RawAxiosRequestConfig,
-    ): AxiosPromise<void> {
-      return localVarFp
-        .requestProvider(requestParameters.provider, options)
-        .then((request) => request(axios, basePath));
-    },
-    /**
-     *
-     * @summary Verify validity for an authentication token
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     */
-    verifyAuth(options?: RawAxiosRequestConfig): AxiosPromise<AuthVerify> {
-      return localVarFp
-        .verifyAuth(options)
+        .showAuthConfig(options)
         .then((request) => request(axios, basePath));
     },
   };
 };
 
 /**
- * Request parameters for callbackProvider operation in AuthApi.
- */
-export interface AuthApiCallbackProviderRequest {
-  /**
-   * An identifier for the auth provider
-   */
-  readonly provider: string;
-
-  /**
-   * Auth state
-   */
-  readonly state?: string;
-
-  /**
-   * Auth code
-   */
-  readonly code?: string;
-}
-
-/**
- * Request parameters for loginAuth operation in AuthApi.
- */
-export interface AuthApiLoginAuthRequest {
-  /**
-   * The credentials to authenticate
-   */
-  readonly loginAuthRequest: LoginAuthRequest;
-}
-
-/**
- * Request parameters for redirectAuth operation in AuthApi.
- */
-export interface AuthApiRedirectAuthRequest {
-  /**
-   * The redirect token to authenticate
-   */
-  readonly redirectAuthRequest: RedirectAuthRequest;
-}
-
-/**
- * Request parameters for requestProvider operation in AuthApi.
- */
-export interface AuthApiRequestProviderRequest {
-  /**
-   * An identifier for the auth provider
-   */
-  readonly provider: string;
-}
-
-/**
  * AuthApi - object-oriented interface
  */
 export class AuthApi extends BaseAPI {
   /**
-   *
-   * @summary Callback to parse the defined provider
-   * @param {AuthApiCallbackProviderRequest} requestParameters Request parameters.
+   * Public. Lists the OpenID Connect issuers a browser can sign in at and the public client id to use with the authorization code flow and PKCE. Gopad itself holds no sessions, the client sends the token it got from the issuer as bearer token.
+   * @summary Fetch how a client signs in at the identity provider
    * @param {*} [options] Override http request option.
    * @throws {RequiredError}
    */
-  public callbackProvider(
-    requestParameters: AuthApiCallbackProviderRequest,
-    options?: RawAxiosRequestConfig,
-  ) {
+  public showAuthConfig(options?: RawAxiosRequestConfig) {
     return AuthApiFp(this.configuration)
-      .callbackProvider(
-        requestParameters.provider,
-        requestParameters.state,
-        requestParameters.code,
-        options,
-      )
-      .then((request) => request(this.axios, this.basePath));
-  }
-
-  /**
-   *
-   * @summary Fetch the available auth providers
-   * @param {*} [options] Override http request option.
-   * @throws {RequiredError}
-   */
-  public listProviders(options?: RawAxiosRequestConfig) {
-    return AuthApiFp(this.configuration)
-      .listProviders(options)
-      .then((request) => request(this.axios, this.basePath));
-  }
-
-  /**
-   *
-   * @summary Authenticate an user by credentials
-   * @param {AuthApiLoginAuthRequest} requestParameters Request parameters.
-   * @param {*} [options] Override http request option.
-   * @throws {RequiredError}
-   */
-  public loginAuth(
-    requestParameters: AuthApiLoginAuthRequest,
-    options?: RawAxiosRequestConfig,
-  ) {
-    return AuthApiFp(this.configuration)
-      .loginAuth(requestParameters.loginAuthRequest, options)
-      .then((request) => request(this.axios, this.basePath));
-  }
-
-  /**
-   *
-   * @summary Retrieve real token after redirect
-   * @param {AuthApiRedirectAuthRequest} requestParameters Request parameters.
-   * @param {*} [options] Override http request option.
-   * @throws {RequiredError}
-   */
-  public redirectAuth(
-    requestParameters: AuthApiRedirectAuthRequest,
-    options?: RawAxiosRequestConfig,
-  ) {
-    return AuthApiFp(this.configuration)
-      .redirectAuth(requestParameters.redirectAuthRequest, options)
-      .then((request) => request(this.axios, this.basePath));
-  }
-
-  /**
-   *
-   * @summary Refresh an auth token before it expires
-   * @param {*} [options] Override http request option.
-   * @throws {RequiredError}
-   */
-  public refreshAuth(options?: RawAxiosRequestConfig) {
-    return AuthApiFp(this.configuration)
-      .refreshAuth(options)
-      .then((request) => request(this.axios, this.basePath));
-  }
-
-  /**
-   *
-   * @summary Request the redirect to defined provider
-   * @param {AuthApiRequestProviderRequest} requestParameters Request parameters.
-   * @param {*} [options] Override http request option.
-   * @throws {RequiredError}
-   */
-  public requestProvider(
-    requestParameters: AuthApiRequestProviderRequest,
-    options?: RawAxiosRequestConfig,
-  ) {
-    return AuthApiFp(this.configuration)
-      .requestProvider(requestParameters.provider, options)
-      .then((request) => request(this.axios, this.basePath));
-  }
-
-  /**
-   *
-   * @summary Verify validity for an authentication token
-   * @param {*} [options] Override http request option.
-   * @throws {RequiredError}
-   */
-  public verifyAuth(options?: RawAxiosRequestConfig) {
-    return AuthApiFp(this.configuration)
-      .verifyAuth(options)
+      .showAuthConfig(options)
       .then((request) => request(this.axios, this.basePath));
   }
 }

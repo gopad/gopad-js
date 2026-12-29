@@ -12,7 +12,17 @@
  * Do not edit the class manually.
  */
 
-export interface AuthVerify {
+/**
+ * A non-interactive user for automation
+ */
+export interface ServiceAccount {
+  /**
+   * A ULID
+   */
+  id: string;
   username: string;
-  created_at?: string | null;
+  fullname?: string;
+  active: boolean;
+  created_at?: string;
+  updated_at?: string;
 }

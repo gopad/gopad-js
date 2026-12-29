@@ -6,7 +6,7 @@ Model to represent profile
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**id** | **string** |  | [optional] [default to undefined]
+**id** | **string** | A ULID | [optional] [default to undefined]
 **username** | **string** |  | [optional] [default to undefined]
 **password** | **string** |  | [optional] [default to undefined]
 **email** | **string** |  | [optional] [default to undefined]
