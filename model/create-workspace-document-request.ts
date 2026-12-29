@@ -12,7 +12,8 @@
  * Do not edit the class manually.
  */
 
-export interface AuthToken {
-  token: string;
-  expires_at?: string | null;
+export interface CreateWorkspaceDocumentRequest {
+  slug?: string | null;
+  title?: string | null;
+  content?: string | null;
 }

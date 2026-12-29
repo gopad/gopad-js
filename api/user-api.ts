@@ -105,10 +105,6 @@ export const UserApiAxiosParamCreator = function (
       const localVarHeaderParameter = {} as any;
       const localVarQueryParameter = {} as any;
 
-      // authentication Basic required
-      // http basic authentication required
-      setBasicAuthToObject(localVarRequestOptions, configuration);
-
       // authentication Header required
       await setApiKeyToObject(
         localVarHeaderParameter,
@@ -170,10 +166,6 @@ export const UserApiAxiosParamCreator = function (
       };
       const localVarHeaderParameter = {} as any;
       const localVarQueryParameter = {} as any;
-
-      // authentication Basic required
-      // http basic authentication required
-      setBasicAuthToObject(localVarRequestOptions, configuration);
 
       // authentication Header required
       await setApiKeyToObject(
@@ -239,10 +231,6 @@ export const UserApiAxiosParamCreator = function (
       };
       const localVarHeaderParameter = {} as any;
       const localVarQueryParameter = {} as any;
-
-      // authentication Basic required
-      // http basic authentication required
-      setBasicAuthToObject(localVarRequestOptions, configuration);
 
       // authentication Header required
       await setApiKeyToObject(
@@ -310,10 +298,6 @@ export const UserApiAxiosParamCreator = function (
       };
       const localVarHeaderParameter = {} as any;
       const localVarQueryParameter = {} as any;
-
-      // authentication Basic required
-      // http basic authentication required
-      setBasicAuthToObject(localVarRequestOptions, configuration);
 
       // authentication Header required
       await setApiKeyToObject(
@@ -389,10 +373,6 @@ export const UserApiAxiosParamCreator = function (
       };
       const localVarHeaderParameter = {} as any;
       const localVarQueryParameter = {} as any;
-
-      // authentication Basic required
-      // http basic authentication required
-      setBasicAuthToObject(localVarRequestOptions, configuration);
 
       // authentication Header required
       await setApiKeyToObject(
@@ -475,10 +455,6 @@ export const UserApiAxiosParamCreator = function (
       };
       const localVarHeaderParameter = {} as any;
       const localVarQueryParameter = {} as any;
-
-      // authentication Basic required
-      // http basic authentication required
-      setBasicAuthToObject(localVarRequestOptions, configuration);
 
       // authentication Header required
       await setApiKeyToObject(
@@ -567,10 +543,6 @@ export const UserApiAxiosParamCreator = function (
       const localVarHeaderParameter = {} as any;
       const localVarQueryParameter = {} as any;
 
-      // authentication Basic required
-      // http basic authentication required
-      setBasicAuthToObject(localVarRequestOptions, configuration);
-
       // authentication Header required
       await setApiKeyToObject(
         localVarHeaderParameter,
@@ -636,10 +608,6 @@ export const UserApiAxiosParamCreator = function (
       const localVarHeaderParameter = {} as any;
       const localVarQueryParameter = {} as any;
 
-      // authentication Basic required
-      // http basic authentication required
-      setBasicAuthToObject(localVarRequestOptions, configuration);
-
       // authentication Header required
       await setApiKeyToObject(
         localVarHeaderParameter,
@@ -702,10 +670,6 @@ export const UserApiAxiosParamCreator = function (
       };
       const localVarHeaderParameter = {} as any;
       const localVarQueryParameter = {} as any;
-
-      // authentication Basic required
-      // http basic authentication required
-      setBasicAuthToObject(localVarRequestOptions, configuration);
 
       // authentication Header required
       await setApiKeyToObject(

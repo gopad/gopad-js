@@ -43,7 +43,11 @@ import {
   operationServerMap,
 } from "../base";
 // @ts-ignore
-import type { AuthToken } from "../model";
+import type { AccessTokenCreated } from "../model";
+// @ts-ignore
+import type { CreateProfileTokenRequest } from "../model";
+// @ts-ignore
+import type { ListProfileTokens200Response } from "../model";
 // @ts-ignore
 import type { Notification } from "../model";
 // @ts-ignore
@@ -59,14 +63,22 @@ export const ProfileApiAxiosParamCreator = function (
   return {
     /**
      *
-     * @summary Fetch profile details of the personal account
+     * @summary Create an access token for the current user
+     * @param {CreateProfileTokenRequest} createProfileTokenRequest The access token to create
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    showProfile: async (
+    createProfileToken: async (
+      createProfileTokenRequest: CreateProfileTokenRequest,
       options: RawAxiosRequestConfig = {},
     ): Promise<RequestArgs> => {
-      const localVarPath = `/profile/self`;
+      // verify required parameter 'createProfileTokenRequest' is not null or undefined
+      assertParamExists(
+        "createProfileToken",
+        "createProfileTokenRequest",
+        createProfileTokenRequest,
+      );
+      const localVarPath = `/profile/tokens`;
       // use dummy base URL string because the URL constructor only accepts absolute URLs.
       const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
       let baseOptions;
@@ -75,16 +87,77 @@ export const ProfileApiAxiosParamCreator = function (
       }
 
       const localVarRequestOptions = {
-        method: "GET",
+        method: "POST",
         ...baseOptions,
         ...options,
       };
       const localVarHeaderParameter = {} as any;
       const localVarQueryParameter = {} as any;
 
-      // authentication Basic required
-      // http basic authentication required
-      setBasicAuthToObject(localVarRequestOptions, configuration);
+      // authentication Header required
+      await setApiKeyToObject(
+        localVarHeaderParameter,
+        "X-API-Key",
+        configuration,
+      );
+
+      // authentication Bearer required
+      // http bearer authentication required
+      await setBearerAuthToObject(localVarHeaderParameter, configuration);
+
+      localVarHeaderParameter["Content-Type"] = "application/json";
+      localVarHeaderParameter["Accept"] = "application/json";
+
+      setSearchParams(localVarUrlObj, localVarQueryParameter);
+      let headersFromBaseOptions =
+        baseOptions && baseOptions.headers ? baseOptions.headers : {};
+      localVarRequestOptions.headers = {
+        ...localVarHeaderParameter,
+        ...headersFromBaseOptions,
+        ...options.headers,
+      };
+      localVarRequestOptions.data = serializeDataIfNeeded(
+        createProfileTokenRequest,
+        localVarRequestOptions,
+        configuration,
+      );
+
+      return {
+        url: toPathString(localVarUrlObj),
+        options: localVarRequestOptions,
+      };
+    },
+    /**
+     *
+     * @summary Revoke an access token of the current user
+     * @param {string} tokenId An access token identifier
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    deleteProfileToken: async (
+      tokenId: string,
+      options: RawAxiosRequestConfig = {},
+    ): Promise<RequestArgs> => {
+      // verify required parameter 'tokenId' is not null or undefined
+      assertParamExists("deleteProfileToken", "tokenId", tokenId);
+      const localVarPath = `/profile/tokens/{token_id}`.replace(
+        `{${"token_id"}}`,
+        encodeURIComponent(String(tokenId)),
+      );
+      // use dummy base URL string because the URL constructor only accepts absolute URLs.
+      const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+      let baseOptions;
+      if (configuration) {
+        baseOptions = configuration.baseOptions;
+      }
+
+      const localVarRequestOptions = {
+        method: "DELETE",
+        ...baseOptions,
+        ...options,
+      };
+      const localVarHeaderParameter = {} as any;
+      const localVarQueryParameter = {} as any;
 
       // authentication Header required
       await setApiKeyToObject(
@@ -115,14 +188,14 @@ export const ProfileApiAxiosParamCreator = function (
     },
     /**
      *
-     * @summary Retrieve an unlimited auth token
+     * @summary Fetch the access tokens of the current user
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    tokenProfile: async (
+    listProfileTokens: async (
       options: RawAxiosRequestConfig = {},
     ): Promise<RequestArgs> => {
-      const localVarPath = `/profile/token`;
+      const localVarPath = `/profile/tokens`;
       // use dummy base URL string because the URL constructor only accepts absolute URLs.
       const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
       let baseOptions;
@@ -138,9 +211,57 @@ export const ProfileApiAxiosParamCreator = function (
       const localVarHeaderParameter = {} as any;
       const localVarQueryParameter = {} as any;
 
-      // authentication Basic required
-      // http basic authentication required
-      setBasicAuthToObject(localVarRequestOptions, configuration);
+      // authentication Header required
+      await setApiKeyToObject(
+        localVarHeaderParameter,
+        "X-API-Key",
+        configuration,
+      );
+
+      // authentication Bearer required
+      // http bearer authentication required
+      await setBearerAuthToObject(localVarHeaderParameter, configuration);
+
+      localVarHeaderParameter["Accept"] = "application/json";
+
+      setSearchParams(localVarUrlObj, localVarQueryParameter);
+      let headersFromBaseOptions =
+        baseOptions && baseOptions.headers ? baseOptions.headers : {};
+      localVarRequestOptions.headers = {
+        ...localVarHeaderParameter,
+        ...headersFromBaseOptions,
+        ...options.headers,
+      };
+
+      return {
+        url: toPathString(localVarUrlObj),
+        options: localVarRequestOptions,
+      };
+    },
+    /**
+     *
+     * @summary Fetch profile details of the personal account
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    showProfile: async (
+      options: RawAxiosRequestConfig = {},
+    ): Promise<RequestArgs> => {
+      const localVarPath = `/profile/self`;
+      // use dummy base URL string because the URL constructor only accepts absolute URLs.
+      const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+      let baseOptions;
+      if (configuration) {
+        baseOptions = configuration.baseOptions;
+      }
+
+      const localVarRequestOptions = {
+        method: "GET",
+        ...baseOptions,
+        ...options,
+      };
+      const localVarHeaderParameter = {} as any;
+      const localVarQueryParameter = {} as any;
 
       // authentication Header required
       await setApiKeyToObject(
@@ -202,10 +323,6 @@ export const ProfileApiAxiosParamCreator = function (
       const localVarHeaderParameter = {} as any;
       const localVarQueryParameter = {} as any;
 
-      // authentication Basic required
-      // http basic authentication required
-      setBasicAuthToObject(localVarRequestOptions, configuration);
-
       // authentication Header required
       await setApiKeyToObject(
         localVarHeaderParameter,
@@ -250,6 +367,97 @@ export const ProfileApiFp = function (configuration?: Configuration) {
   return {
     /**
      *
+     * @summary Create an access token for the current user
+     * @param {CreateProfileTokenRequest} createProfileTokenRequest The access token to create
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    async createProfileToken(
+      createProfileTokenRequest: CreateProfileTokenRequest,
+      options?: RawAxiosRequestConfig,
+    ): Promise<
+      (
+        axios?: AxiosInstance,
+        basePath?: string,
+      ) => AxiosPromise<AccessTokenCreated>
+    > {
+      const localVarAxiosArgs =
+        await localVarAxiosParamCreator.createProfileToken(
+          createProfileTokenRequest,
+          options,
+        );
+      const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+      const localVarOperationServerBasePath =
+        operationServerMap["ProfileApi.createProfileToken"]?.[
+          localVarOperationServerIndex
+        ]?.url;
+      return (axios, basePath) =>
+        createRequestFunction(
+          localVarAxiosArgs,
+          globalAxios,
+          BASE_PATH,
+          configuration,
+        )(axios, localVarOperationServerBasePath || basePath);
+    },
+    /**
+     *
+     * @summary Revoke an access token of the current user
+     * @param {string} tokenId An access token identifier
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    async deleteProfileToken(
+      tokenId: string,
+      options?: RawAxiosRequestConfig,
+    ): Promise<
+      (axios?: AxiosInstance, basePath?: string) => AxiosPromise<Notification>
+    > {
+      const localVarAxiosArgs =
+        await localVarAxiosParamCreator.deleteProfileToken(tokenId, options);
+      const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+      const localVarOperationServerBasePath =
+        operationServerMap["ProfileApi.deleteProfileToken"]?.[
+          localVarOperationServerIndex
+        ]?.url;
+      return (axios, basePath) =>
+        createRequestFunction(
+          localVarAxiosArgs,
+          globalAxios,
+          BASE_PATH,
+          configuration,
+        )(axios, localVarOperationServerBasePath || basePath);
+    },
+    /**
+     *
+     * @summary Fetch the access tokens of the current user
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    async listProfileTokens(
+      options?: RawAxiosRequestConfig,
+    ): Promise<
+      (
+        axios?: AxiosInstance,
+        basePath?: string,
+      ) => AxiosPromise<ListProfileTokens200Response>
+    > {
+      const localVarAxiosArgs =
+        await localVarAxiosParamCreator.listProfileTokens(options);
+      const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+      const localVarOperationServerBasePath =
+        operationServerMap["ProfileApi.listProfileTokens"]?.[
+          localVarOperationServerIndex
+        ]?.url;
+      return (axios, basePath) =>
+        createRequestFunction(
+          localVarAxiosArgs,
+          globalAxios,
+          BASE_PATH,
+          configuration,
+        )(axios, localVarOperationServerBasePath || basePath);
+    },
+    /**
+     *
      * @summary Fetch profile details of the personal account
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
@@ -264,32 +472,6 @@ export const ProfileApiFp = function (configuration?: Configuration) {
       const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
       const localVarOperationServerBasePath =
         operationServerMap["ProfileApi.showProfile"]?.[
-          localVarOperationServerIndex
-        ]?.url;
-      return (axios, basePath) =>
-        createRequestFunction(
-          localVarAxiosArgs,
-          globalAxios,
-          BASE_PATH,
-          configuration,
-        )(axios, localVarOperationServerBasePath || basePath);
-    },
-    /**
-     *
-     * @summary Retrieve an unlimited auth token
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     */
-    async tokenProfile(
-      options?: RawAxiosRequestConfig,
-    ): Promise<
-      (axios?: AxiosInstance, basePath?: string) => AxiosPromise<AuthToken>
-    > {
-      const localVarAxiosArgs =
-        await localVarAxiosParamCreator.tokenProfile(options);
-      const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-      const localVarOperationServerBasePath =
-        operationServerMap["ProfileApi.tokenProfile"]?.[
           localVarOperationServerIndex
         ]?.url;
       return (axios, basePath) =>
@@ -345,6 +527,52 @@ export const ProfileApiFactory = function (
   return {
     /**
      *
+     * @summary Create an access token for the current user
+     * @param {ProfileApiCreateProfileTokenRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    createProfileToken(
+      requestParameters: ProfileApiCreateProfileTokenRequest,
+      options?: RawAxiosRequestConfig,
+    ): AxiosPromise<AccessTokenCreated> {
+      return localVarFp
+        .createProfileToken(
+          requestParameters.createProfileTokenRequest,
+          options,
+        )
+        .then((request) => request(axios, basePath));
+    },
+    /**
+     *
+     * @summary Revoke an access token of the current user
+     * @param {ProfileApiDeleteProfileTokenRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    deleteProfileToken(
+      requestParameters: ProfileApiDeleteProfileTokenRequest,
+      options?: RawAxiosRequestConfig,
+    ): AxiosPromise<Notification> {
+      return localVarFp
+        .deleteProfileToken(requestParameters.tokenId, options)
+        .then((request) => request(axios, basePath));
+    },
+    /**
+     *
+     * @summary Fetch the access tokens of the current user
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    listProfileTokens(
+      options?: RawAxiosRequestConfig,
+    ): AxiosPromise<ListProfileTokens200Response> {
+      return localVarFp
+        .listProfileTokens(options)
+        .then((request) => request(axios, basePath));
+    },
+    /**
+     *
      * @summary Fetch profile details of the personal account
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
@@ -352,17 +580,6 @@ export const ProfileApiFactory = function (
     showProfile(options?: RawAxiosRequestConfig): AxiosPromise<Profile> {
       return localVarFp
         .showProfile(options)
-        .then((request) => request(axios, basePath));
-    },
-    /**
-     *
-     * @summary Retrieve an unlimited auth token
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     */
-    tokenProfile(options?: RawAxiosRequestConfig): AxiosPromise<AuthToken> {
-      return localVarFp
-        .tokenProfile(options)
         .then((request) => request(axios, basePath));
     },
     /**
@@ -384,6 +601,26 @@ export const ProfileApiFactory = function (
 };
 
 /**
+ * Request parameters for createProfileToken operation in ProfileApi.
+ */
+export interface ProfileApiCreateProfileTokenRequest {
+  /**
+   * The access token to create
+   */
+  readonly createProfileTokenRequest: CreateProfileTokenRequest;
+}
+
+/**
+ * Request parameters for deleteProfileToken operation in ProfileApi.
+ */
+export interface ProfileApiDeleteProfileTokenRequest {
+  /**
+   * An access token identifier
+   */
+  readonly tokenId: string;
+}
+
+/**
  * Request parameters for updateProfile operation in ProfileApi.
  */
 export interface ProfileApiUpdateProfileRequest {
@@ -399,6 +636,50 @@ export interface ProfileApiUpdateProfileRequest {
 export class ProfileApi extends BaseAPI {
   /**
    *
+   * @summary Create an access token for the current user
+   * @param {ProfileApiCreateProfileTokenRequest} requestParameters Request parameters.
+   * @param {*} [options] Override http request option.
+   * @throws {RequiredError}
+   */
+  public createProfileToken(
+    requestParameters: ProfileApiCreateProfileTokenRequest,
+    options?: RawAxiosRequestConfig,
+  ) {
+    return ProfileApiFp(this.configuration)
+      .createProfileToken(requestParameters.createProfileTokenRequest, options)
+      .then((request) => request(this.axios, this.basePath));
+  }
+
+  /**
+   *
+   * @summary Revoke an access token of the current user
+   * @param {ProfileApiDeleteProfileTokenRequest} requestParameters Request parameters.
+   * @param {*} [options] Override http request option.
+   * @throws {RequiredError}
+   */
+  public deleteProfileToken(
+    requestParameters: ProfileApiDeleteProfileTokenRequest,
+    options?: RawAxiosRequestConfig,
+  ) {
+    return ProfileApiFp(this.configuration)
+      .deleteProfileToken(requestParameters.tokenId, options)
+      .then((request) => request(this.axios, this.basePath));
+  }
+
+  /**
+   *
+   * @summary Fetch the access tokens of the current user
+   * @param {*} [options] Override http request option.
+   * @throws {RequiredError}
+   */
+  public listProfileTokens(options?: RawAxiosRequestConfig) {
+    return ProfileApiFp(this.configuration)
+      .listProfileTokens(options)
+      .then((request) => request(this.axios, this.basePath));
+  }
+
+  /**
+   *
    * @summary Fetch profile details of the personal account
    * @param {*} [options] Override http request option.
    * @throws {RequiredError}
@@ -406,18 +687,6 @@ export class ProfileApi extends BaseAPI {
   public showProfile(options?: RawAxiosRequestConfig) {
     return ProfileApiFp(this.configuration)
       .showProfile(options)
-      .then((request) => request(this.axios, this.basePath));
-  }
-
-  /**
-   *
-   * @summary Retrieve an unlimited auth token
-   * @param {*} [options] Override http request option.
-   * @throws {RequiredError}
-   */
-  public tokenProfile(options?: RawAxiosRequestConfig) {
-    return ProfileApiFp(this.configuration)
-      .tokenProfile(options)
       .then((request) => request(this.axios, this.basePath));
   }
 

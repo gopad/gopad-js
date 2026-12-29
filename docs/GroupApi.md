@@ -53,7 +53,7 @@ const { status, data } = await apiInstance.attachGroupToUser(
 
 ### Authorization
 
-[Basic](../README.md#Basic), [Header](../README.md#Header), [Bearer](../README.md#Bearer)
+[Header](../README.md#Header), [Bearer](../README.md#Bearer)
 
 ### HTTP request headers
 
@@ -110,7 +110,7 @@ const { status, data } = await apiInstance.createGroup(
 
 ### Authorization
 
-[Basic](../README.md#Basic), [Header](../README.md#Header), [Bearer](../README.md#Bearer)
+[Header](../README.md#Header), [Bearer](../README.md#Bearer)
 
 ### HTTP request headers
 
@@ -164,7 +164,7 @@ const { status, data } = await apiInstance.deleteGroup(
 
 ### Authorization
 
-[Basic](../README.md#Basic), [Header](../README.md#Header), [Bearer](../README.md#Bearer)
+[Header](../README.md#Header), [Bearer](../README.md#Bearer)
 
 ### HTTP request headers
 
@@ -222,7 +222,7 @@ const { status, data } = await apiInstance.deleteGroupFromUser(
 
 ### Authorization
 
-[Basic](../README.md#Basic), [Header](../README.md#Header), [Bearer](../README.md#Bearer)
+[Header](../README.md#Header), [Bearer](../README.md#Bearer)
 
 ### HTTP request headers
 
@@ -292,7 +292,7 @@ const { status, data } = await apiInstance.listGroupUsers(
 
 ### Authorization
 
-[Basic](../README.md#Basic), [Header](../README.md#Header), [Bearer](../README.md#Bearer)
+[Header](../README.md#Header), [Bearer](../README.md#Bearer)
 
 ### HTTP request headers
 
@@ -357,7 +357,7 @@ const { status, data } = await apiInstance.listGroups(
 
 ### Authorization
 
-[Basic](../README.md#Basic), [Header](../README.md#Header), [Bearer](../README.md#Bearer)
+[Header](../README.md#Header), [Bearer](../README.md#Bearer)
 
 ### HTTP request headers
 
@@ -413,7 +413,7 @@ const { status, data } = await apiInstance.permitGroupUser(
 
 ### Authorization
 
-[Basic](../README.md#Basic), [Header](../README.md#Header), [Bearer](../README.md#Bearer)
+[Header](../README.md#Header), [Bearer](../README.md#Bearer)
 
 ### HTTP request headers
 
@@ -469,7 +469,7 @@ const { status, data } = await apiInstance.showGroup(
 
 ### Authorization
 
-[Basic](../README.md#Basic), [Header](../README.md#Header), [Bearer](../README.md#Bearer)
+[Header](../README.md#Header), [Bearer](../README.md#Bearer)
 
 ### HTTP request headers
 
@@ -526,7 +526,7 @@ const { status, data } = await apiInstance.updateGroup(
 
 ### Authorization
 
-[Basic](../README.md#Basic), [Header](../README.md#Header), [Bearer](../README.md#Bearer)
+[Header](../README.md#Header), [Bearer](../README.md#Bearer)
 
 ### HTTP request headers
 

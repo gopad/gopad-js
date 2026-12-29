@@ -12,11 +12,7 @@
  * Do not edit the class manually.
  */
 
-// May contain unused imports in some cases
-// @ts-ignore
-import type { Provider } from "./provider";
-
-export interface ListProviders200Response {
-  total: number;
-  providers: Array<Provider>;
+export interface UpdateServiceAccountRequest {
+  fullname?: string;
+  active?: boolean;
 }

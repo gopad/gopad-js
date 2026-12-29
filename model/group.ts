@@ -16,6 +16,9 @@
  * Model to represent group
  */
 export interface Group {
+  /**
+   * A ULID
+   */
   id?: string;
   slug?: string | null;
   name?: string | null;

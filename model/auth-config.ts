@@ -12,6 +12,13 @@
  * Do not edit the class manually.
  */
 
-export interface RedirectAuthRequest {
-  token: string;
+// May contain unused imports in some cases
+// @ts-ignore
+import type { AuthIssuer } from "./auth-issuer";
+
+/**
+ * The issuers a client can sign in at
+ */
+export interface AuthConfig {
+  issuers: Array<AuthIssuer>;
 }

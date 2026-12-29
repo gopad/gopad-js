@@ -12,7 +12,10 @@
  * Do not edit the class manually.
  */
 
+export * from "./api/admin-api";
 export * from "./api/auth-api";
 export * from "./api/group-api";
 export * from "./api/profile-api";
+export * from "./api/service-account-api";
 export * from "./api/user-api";
+export * from "./api/workspace-api";
